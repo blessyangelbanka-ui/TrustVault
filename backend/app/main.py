@@ -1,4 +1,5 @@
 
+from email.mime import application
 import logging
 from contextlib import asynccontextmanager
 
@@ -18,7 +19,7 @@ from app.api.routes.auth import router as auth_router
 from app.api.routes.health import router as health_router
 from app.api.routes.documents import router as documents_router
 from app.api.routes.sharing import router as sharing_router
-
+from app.api.routes.audit import router as audit_router
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s"
@@ -108,7 +109,7 @@ def create_application() -> FastAPI:
         prefix="/api/v1"
     )
     application.include_router(sharing_router, prefix="/api/v1")
-
+    application.include_router(audit_router, prefix="/api/v1")
     return application
 
 app = create_application()
