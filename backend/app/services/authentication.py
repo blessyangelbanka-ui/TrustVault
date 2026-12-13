@@ -13,11 +13,7 @@ from app.core.security import (
 from app.models.session import UserSession
 
 
-def create_user_session(
-    db: Session,
-    user_id: str,
-    response: Response
-) -> str:
+def create_user_session(db: Session, user_id: str, response: Response) -> str:
     """Create a secure server-side session."""
 
     raw_token = generate_session_token()
