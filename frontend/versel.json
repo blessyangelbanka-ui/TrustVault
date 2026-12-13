@@ -1,9 +1,0 @@
-
-{
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://trustvault-api-adx7.onrender.com/api/:path*"
-    }
-  ]
-}
