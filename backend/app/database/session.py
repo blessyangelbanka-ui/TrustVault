@@ -9,6 +9,15 @@ from app.core.config import settings
 # Later, we will connect Supabase PostgreSQL.
 DATABASE_URL = settings.DATABASE_URL or "sqlite:///./trustvault.db"
 
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://", "postgresql+psycopg://", 1
+    )
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://", "postgresql+psycopg://", 1
+    )
+
 
 # Configure database connection.
 engine_options = {

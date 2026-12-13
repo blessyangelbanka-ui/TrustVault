@@ -34,8 +34,8 @@ async def lifespan(application: FastAPI):
     logger.info("TrustVault backend starting")
 
     # Create database tables during local development
-    if settings.ENVIRONMENT == "development":
-        Base.metadata.create_all(bind=engine)
+    
+    Base.metadata.create_all(bind=engine)
 
     yield
 
