@@ -18,7 +18,7 @@ def create_user_session(
     user_id: str,
     response: Response
 ) -> str:
-    """Create a server-side session for an authenticated user."""
+    """Create a secure server-side session."""
 
     raw_token = generate_session_token()
     csrf_token = generate_csrf_token()
@@ -36,12 +36,14 @@ def create_user_session(
 
     db.add(user_session)
 
+    is_production = settings.ENVIRONMENT == "production"
+
     response.set_cookie(
         key=settings.SESSION_COOKIE_NAME,
         value=raw_token,
         httponly=True,
-        secure=settings.ENVIRONMENT == "production",
-        samesite="lax",
+        secure=is_production,
+        samesite="none" if is_production else "lax",
         max_age=settings.SESSION_EXPIRE_HOURS * 3600,
         path="/"
     )

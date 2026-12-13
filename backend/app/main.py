@@ -58,20 +58,11 @@ def create_application() -> FastAPI:
     )
 
     application.add_middleware(
-        CORSMiddleware,
-        allow_origins=[settings.FRONTEND_ORIGIN],
-        allow_credentials=True,
-        allow_methods=[
-            "GET",
-            "POST",
-            "PUT",
-            "PATCH",
-            "DELETE"
-        ],
-        allow_headers=[
-            "Content-Type",
-            "X-CSRF-Token"
-        ]
+    CORSMiddleware,
+    allow_origins=[settings.FRONTEND_ORIGIN],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
     )
 
     @application.exception_handler(Exception)

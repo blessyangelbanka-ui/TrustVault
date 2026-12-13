@@ -176,13 +176,15 @@ def logout(
 
         db.commit()
 
+    
     response.delete_cookie(
         key=settings.SESSION_COOKIE_NAME,
         path="/",
         httponly=True,
         secure=settings.ENVIRONMENT == "production",
-        samesite="lax"
+        samesite="none" if settings.ENVIRONMENT == "production" else "lax"
     )
+
 
     return {"message": "Logged out successfully."}
 
